@@ -59,6 +59,14 @@ This must be run **alongside** the Application API (backend) — it has nothing
 to serve on its own otherwise. Start the Application API first, confirm
 `/health` responds, then start this.
 
+## API documentation
+
+With the server running, Swagger UI is at <http://localhost:8001/docs> and
+the OpenAPI document is at <http://localhost:8001/openapi.json> (the port is
+`MCP_PORT`, 8001 by default). The page lists every HTTP route. MCP tools are
+in a separate section and in the OpenAPI extension `x-mcp-tools`. They are
+not REST endpoints; clients call them with JSON-RPC `tools/call` on `POST /mcp`.
+
 ## Deploy automation: deploy_app / deploy_app_status
 
 Two new MCP tools, added in `deploy_tool.py` and registered from

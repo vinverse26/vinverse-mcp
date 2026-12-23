@@ -31,6 +31,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
 
 from deploy_tool import register_deploy_routes, register_deploy_tools
+from openapi_docs import register_docs_routes
 from storage import get_approved_emails, list_registrations, save_registration, set_registration_status
 
 log = logging.getLogger("vinverse-mcp.server")
@@ -406,6 +407,11 @@ def list_project_members(project_id: str) -> list:
     resp = httpx.get(f"{APPLICATION_API_URL}/internal/projects/{project_id}/members", headers=HEADERS, timeout=15.0)
     resp.raise_for_status()
     return resp.json()
+
+
+# Swagger UI and the OpenAPI document. Documentation only: these routes do
+# not change the handlers or authentication registered above.
+register_docs_routes(mcp)
 
 
 if __name__ == "__main__":
